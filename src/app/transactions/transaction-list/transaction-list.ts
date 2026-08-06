@@ -1,21 +1,26 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { TransactionImport } from '../transaction-import/transaction-import';
 import { TransactionApi } from '../transaction-api';
 import { Transaction } from '../transaction';
 import { finalize } from 'rxjs';
+import { TransactionTable } from '../transaction-table/transaction-table';
 
 @Component({
   selector: 'app-transaction-list',
-  imports: [TransactionImport],
+  imports: [TransactionImport, TransactionTable],
   templateUrl: './transaction-list.html',
   styleUrl: './transaction-list.css',
 })
-export class TransactionList {
+export class TransactionList implements OnInit {
   private readonly transactionApi = inject(TransactionApi);
 
   readonly transactions = signal<Transaction[]>([]);
   readonly isLoading = signal(false);
   readonly error = signal<string | null>(null);
+
+  ngOnInit(): void {
+    this.initTransactions();
+  }
 
   initTransactions(): void {
     this.isLoading.set(true);
