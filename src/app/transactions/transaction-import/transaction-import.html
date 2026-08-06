@@ -2,17 +2,21 @@
 
 <form [formGroup]="form" (ngSubmit)="submit()">
   <label for="file">Fichier</label>
-  <input id="file" type="file" (change)="onFileChange($event)" />
+  <input #fileInput id="file" type="file" (change)="onFileChange($event)" />
 
   @if (form.controls.file.touched && form.controls.file.invalid) {
     <p>Choisis un fichier.</p>
   }
 
-  <button type="submit" [disabled]="isSubmitting">
-    {{ isSubmitting ? 'Envoi…' : 'Importer' }}
+  <button type="submit" [disabled]="isSubmitting()">
+    {{ isSubmitting() ? 'Envoi…' : 'Importer' }}
   </button>
 
-  @if (success) {
+  @if (success()) {
     <p>Import effectué.</p>
+  }
+
+  @if (error(); as message) {
+    <p>{{ message }}</p>
   }
 </form>
