@@ -1,34 +1,58 @@
-<section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-  <h2 class="mb-5 text-xl font-semibold text-gray-900">Importer des transactions</h2>
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Importer des transactions</mat-card-title>
+    <mat-card-subtitle>Sélectionnez le fichier contenant vos transactions.</mat-card-subtitle>
+  </mat-card-header>
 
-  <form class="grid max-w-sm gap-4" [formGroup]="form" (ngSubmit)="submit()">
-    <label class="font-semibold text-gray-700" for="file">Fichier</label>
-    <input
-      #fileInput
-      class="w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm"
-      id="file"
-      type="file"
-      (change)="onFileChange($event)"
-    />
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-card-content>
+      <input
+        #fileInput
+        class="visually-hidden"
+        id="file"
+        type="file"
+        (change)="onFileChange($event)"
+      />
 
-    @if (form.controls.file.touched && form.controls.file.invalid) {
-      <p class="text-sm text-red-700">Choisis un fichier.</p>
-    }
+      <div class="file-picker">
+        <button matButton="outlined" type="button" (click)="fileInput.click()">
+          <mat-icon>attach_file</mat-icon>
+          Choisir un fichier
+        </button>
 
-    <button
-      class="w-fit cursor-pointer rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-      type="submit"
-      [disabled]="isSubmitting()"
-    >
-      {{ isSubmitting() ? 'Envoi…' : 'Importer' }}
-    </button>
+        <span class="mat-body-medium">
+          {{ form.controls.file.value?.name ?? 'Aucun fichier sélectionné' }}
+        </span>
+      </div>
 
-    @if (success()) {
-      <p class="text-sm text-green-700">Import effectué.</p>
-    }
+      @if (form.controls.file.touched && form.controls.file.invalid) {
+        <p class="status status--error" role="alert">Choisissez un fichier.</p>
+      }
 
-    @if (error(); as message) {
-      <p class="text-sm text-red-700">{{ message }}</p>
-    }
+      @if (success()) {
+        <p class="status status--success" role="status">
+          <mat-icon>check_circle</mat-icon>
+          Import effectué.
+        </p>
+      }
+
+      @if (error(); as message) {
+        <p class="status status--error" role="alert">
+          <mat-icon>error</mat-icon>
+          {{ message }}
+        </p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button matButton="filled" type="submit" [disabled]="isSubmitting()">
+        @if (isSubmitting()) {
+          <mat-spinner diameter="20" aria-label="Import en cours" />
+        } @else {
+          <mat-icon>upload</mat-icon>
+        }
+        {{ isSubmitting() ? 'Import en cours…' : 'Importer' }}
+      </button>
+    </mat-card-actions>
   </form>
-</section>
+</mat-card>

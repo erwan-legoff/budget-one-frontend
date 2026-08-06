@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+mat-card {
+  max-width: 36rem;
+}
+
+mat-card-content {
+  padding-top: 1.5rem;
+}
+
+.file-picker,
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.file-picker {
+  flex-wrap: wrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.status {
+  margin: 1rem 0 0;
+  font: var(--mat-sys-body-medium);
+}
+
+.status mat-icon {
+  flex: 0 0 auto;
+}
+
+.status--success {
+  color: var(--mat-sys-primary);
+}
+
+.status--error {
+  color: var(--mat-sys-error);
+}
+
+mat-card-actions {
+  padding: 0 1rem 1rem;
+}
+
+mat-card-actions button {
+  gap: 0.5rem;
+}

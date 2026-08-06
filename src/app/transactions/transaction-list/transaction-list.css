@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+main {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+  padding-block: 3rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+}
